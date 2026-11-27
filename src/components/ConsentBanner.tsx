@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { config } from '../lib/config';
-import { OPEN_CONSENT_EVENT, getConsent, setConsent } from '../lib/tracking';
+import { OPEN_CONSENT_EVENT, setConsent } from '../lib/tracking';
 
 export function ConsentBanner() {
-  const [open, setOpen] = useState(() => Boolean(config.metaPixelId) && getConsent() === null);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const handler = () => setOpen(true);
@@ -21,15 +21,15 @@ export function ConsentBanner() {
   return (
     <div className="consent" role="region" aria-label="Preferências de cookies">
       <p>
-        Usamos o Meta Pixel para medir o desempenho dos nossos anúncios. Ele só é ativado com a sua permissão, e o
-        conteúdo das suas respostas não é enviado. <a href={config.privacyUrl}>Saiba mais</a>
+        Usamos o Meta Pixel para medir o desempenho dos nossos anúncios. O conteúdo das suas respostas não é enviado.{' '}
+        <a href={config.privacyUrl}>Saiba mais</a>
       </p>
       <div className="consent-actions">
         <button type="button" className="btn btn-ghost" onClick={() => choose('denied')}>
-          Recusar
+          Desativar cookies
         </button>
         <button type="button" className="btn btn-primary" onClick={() => choose('granted')}>
-          Aceitar
+          Manter ativos
         </button>
       </div>
     </div>

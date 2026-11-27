@@ -2,13 +2,11 @@ import { config } from './config';
 import { loadLocal, loadSession, saveLocal, saveSession } from './storage';
 
 /**
- * Rastreamento com consentimento:
- * - O Pixel Meta só é carregado depois que o visitante aceita.
- * - Eventos anteriores ao consentimento ficam em memória e são enviados se ele aceitar;
- *   se recusar, são descartados.
- * - Nenhum texto de resposta ou dado pessoal é enviado; apenas o número da pergunta.
- * - Purchase NUNCA é disparado aqui: deve vir do checkout (pixel da plataforma / CAPI
- *   com event_id para deduplicação), somente com compra confirmada.
+ * Integração Meta Pixel (ID 4682397725370806):
+ * - Carrega fbevents.js uma única vez na abertura do SPA (sem duplicar em trocas internas de tela).
+ * - Dispara PageView (padrão), QuizStart (personalizado, 1x por sessão), InitiateCheckout (padrão, com value/currency).
+ * - Nenhum texto de resposta ou dado pessoal é enviado.
+ * - Purchase NUNCA é disparado aqui: deve vir somente da confirmação real de pagamento no checkout/CAPI com event_id.
  */
 
 export type TrackEvent =
@@ -32,14 +30,13 @@ const CONSENT_KEY = 'nexial_consent_v1';
 const SENT_KEY = 'nexial_tracked_v1';
 export const OPEN_CONSENT_EVENT = 'nexial:open-consent';
 
-/** Eventos padrão da Meta quando adequados; os demais vão como eventos personalizados. */
+/** Eventos padrão da Meta; os demais são registrados via trackCustom. */
 const META_STANDARD: Partial<Record<TrackEvent, string>> = {
   PageView: 'PageView',
   CheckoutClick: 'InitiateCheckout',
 };
 
 const pageOnce = new Set<string>();
-let pending: QueuedEvent[] = [];
 let pixelReady = false;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -58,7 +55,7 @@ function ensurePixel(): void {
   if (pixelReady || !config.metaPixelId) return;
   const win = w();
   if (!win.fbq) {
-    // Snippet oficial do Meta Pixel, em TypeScript.
+    // Snippet oficial do Meta Pixel, sem duplicar carregamento no SPA.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const n: any = function (...args: unknown[]) {
       if (n.callMethod) n.callMethod(...args);
@@ -73,7 +70,9 @@ function ensurePixel(): void {
     const s = document.createElement('script');
     s.async = true;
     s.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    document.head.appendChild(s);
+    const first = document.getElementsByTagName('script')[0];
+    if (first?.parentNode) first.parentNode.insertBefore(s, first);
+    else document.head.appendChild(s);
   }
   win.fbq('init', config.metaPixelId);
   pixelReady = true;
@@ -88,12 +87,6 @@ function send(evt: QueuedEvent): void {
   else win.fbq('trackCustom', evt.name, evt.params, { eventID: evt.eventId });
 }
 
-function flush(): void {
-  const queue = pending;
-  pending = [];
-  queue.forEach(send);
-}
-
 export function getConsent(): Consent | null {
   const v = loadLocal<string>(CONSENT_KEY);
   return v === 'granted' || v === 'denied' ? v : null;
@@ -104,15 +97,13 @@ export function setConsent(value: Consent): void {
   if (value === 'granted') {
     ensurePixel();
     if (pixelReady) w().fbq?.('consent', 'grant');
-    flush();
-  } else {
-    pending = [];
-    if (pixelReady) w().fbq?.('consent', 'revoke');
+  } else if (pixelReady) {
+    w().fbq?.('consent', 'revoke');
   }
 }
 
 export function initTracking(): void {
-  if (getConsent() === 'granted') ensurePixel();
+  if (getConsent() !== 'denied') ensurePixel();
 }
 
 /**
@@ -124,6 +115,8 @@ export function track(
   params?: Params,
   opts?: { once?: string; scope?: 'page' | 'session' },
 ): void {
+  if (getConsent() === 'denied') return;
+
   if (opts?.once) {
     if (opts.scope === 'page') {
       if (pageOnce.has(opts.once)) return;
@@ -136,12 +129,10 @@ export function track(
     }
   }
 
+  ensurePixel();
   const evt: QueuedEvent = { name, params: params ?? {}, eventId: uid() };
   if (config.isDev) console.info('[tracking]', name, evt.params);
-
-  const consent = getConsent();
-  if (consent === 'granted') send(evt);
-  else if (consent === null && pending.length < 50) pending.push(evt);
+  send(evt);
 }
 
 export function openConsentPreferences(): void {

@@ -81,7 +81,14 @@ export default function App() {
     setState((s) => ({ ...s, pos: Math.min(Math.max(s.pos + delta, 0), SEQUENCE.length - 1) }));
 
   const start = () => {
-    track('QuizStart', undefined, { once: 'start' });
+    try {
+      if (!window.sessionStorage.getItem('nexial_quiz_started')) {
+        track('QuizStart', { content_name: 'Diagnostico Nexial' }, { once: 'start' });
+        window.sessionStorage.setItem('nexial_quiz_started', '1');
+      }
+    } catch {
+      track('QuizStart', { content_name: 'Diagnostico Nexial' }, { once: 'start' });
+    }
     go(1);
   };
 
@@ -125,7 +132,7 @@ export default function App() {
   } else if (step === 'reflection') {
     screen = <Reflection q4Answer={state.answers[3] ?? 0} onBack={() => go(-1)} onNext={() => go(1)} />;
   } else if (diagnosis) {
-    screen = <Result diagnosis={diagnosis} onRestart={restart} />;
+    screen = <Result diagnosis={diagnosis} />;
   } else {
     screen = (
       <section>

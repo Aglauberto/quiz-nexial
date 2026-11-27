@@ -100,23 +100,27 @@ export function Offer() {
       )}
 
       {checkoutHref ? (
-        <a
-          className="btn btn-cta"
-          href={checkoutHref}
-          onClick={() => track('CheckoutClick', { content_name: OFFER.name })}
-        >
-          {OFFER.ctaLabel}
-        </a>
+        <>
+          <a
+            className="btn btn-cta"
+            href={checkoutHref}
+            onClick={() =>
+              track('CheckoutClick', {
+                content_name: OFFER.name,
+                value: 97.0,
+                currency: 'BRL',
+              })
+            }
+          >
+            {OFFER.ctaLabel}
+          </a>
+          <p className="note offer-note">{OFFER.ctaNote}</p>
+        </>
       ) : (
-        <button type="button" className="btn btn-cta" disabled aria-describedby="checkout-note">
+        <button type="button" className="btn btn-cta" disabled>
           {OFFER.ctaPendingLabel}
         </button>
       )}
-      <p id="checkout-note" className="note offer-note">
-        {checkoutHref
-          ? OFFER.ctaNote
-          : 'As vendas serão abertas assim que a página de pagamento for configurada.'}
-      </p>
     </section>
   );
 }

@@ -5,7 +5,6 @@ import { Rich } from './Rich';
 
 interface Props {
   diagnosis: Diagnosis;
-  onRestart: () => void;
 }
 
 function level(ratio: number): string {
@@ -14,14 +13,13 @@ function level(ratio: number): string {
   return 'Pouco presente';
 }
 
-export function Result({ diagnosis, onRestart }: Props) {
+export function Result({ diagnosis }: Props) {
   const content = RESULTS[diagnosis.primary];
   const showLowNote = diagnosis.intensity === 'baixa' && diagnosis.primary !== 'estruturada';
 
   return (
     <div className="result">
       <header className="result-head">
-        <p className="eyebrow">Seu diagnóstico · {content.label}</p>
         <h1 className="result-title" tabIndex={-1} data-screen-heading>
           {content.title}
         </h1>
@@ -82,12 +80,6 @@ export function Result({ diagnosis, onRestart }: Props) {
       </section>
 
       <Offer />
-
-      <div className="restart-row">
-        <button type="button" className="link-btn" onClick={onRestart}>
-          Refazer diagnóstico
-        </button>
-      </div>
     </div>
   );
 }

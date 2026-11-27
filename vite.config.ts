@@ -8,7 +8,6 @@ export default defineConfig(({ mode, command }) => {
   if (command === 'build') {
     const pending = [
       ['VITE_CHECKOUT_URL', 'URL do checkout (o botão de compra ficará desabilitado)'],
-      ['VITE_EVENT_DATE', 'data do evento'],
       ['VITE_EVENT_TIME', 'horário do evento'],
       ['VITE_EVENT_ADDRESS', 'endereço do evento'],
     ].filter(([key]) => !env[key]?.trim());
