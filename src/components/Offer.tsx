@@ -52,8 +52,12 @@ export function Offer() {
           <dt>Local</dt>
           <dd>
             {OFFER.city}
-            <br />
-            {place ? <span className="detail-sub">{place}</span> : <Pending>Endereço a confirmar</Pending>}
+            {place && (
+              <>
+                <br />
+                <span className="detail-sub">{place}</span>
+              </>
+            )}
           </dd>
         </div>
         <div>
