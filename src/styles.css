@@ -577,6 +577,7 @@ legend {
   padding: 4px 20px 18px;
   border-radius: 12px;
   background: var(--accent-soft);
+  text-align: center;
 }
 
 .connection .block-title {
@@ -628,7 +629,7 @@ legend {
 .axis-map {
   display: grid;
   gap: 18px;
-  margin: 0 0 18px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -752,6 +753,10 @@ legend {
 
 .pillars strong {
   color: #fff;
+}
+
+.deliverable {
+  margin-top: 24px;
 }
 
 .deliverable p {

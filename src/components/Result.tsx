@@ -42,7 +42,7 @@ export function Result({ diagnosis }: Props) {
         )}
 
         <div className="connection">
-          <h2 className="block-title">Conexão com a imersão</h2>
+          <h2 className="block-title">Tenho um convite para você</h2>
           <p>
             <Rich text={content.connection} />
           </p>
@@ -73,10 +73,6 @@ export function Result({ diagnosis }: Props) {
             );
           })}
         </ul>
-        <p className="note">
-          Leitura heurística das suas respostas, sem validação científica. Serve para orientar a reflexão, não para
-          medir resultados financeiros.
-        </p>
       </section>
 
       <Offer />

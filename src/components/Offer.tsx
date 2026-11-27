@@ -41,7 +41,6 @@ export function Offer() {
       </ol>
 
       <div className="deliverable">
-        <h4 className="block-title">Resultado proposto</h4>
         <p>
           <Rich text={OFFER.deliverable} />
         </p>
