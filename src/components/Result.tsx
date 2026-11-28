@@ -48,8 +48,9 @@ export function Result({ diagnosis }: Props) {
           </p>
         </div>
 
-        <a href="#imersao" className="btn btn-ghost btn-block">
-          Conhecer a imersão
+        <a href="#imersao" className="btn btn-primary btn-block btn-jump-offer">
+          Conhecer a imersão por R$ 97
+          <span aria-hidden="true">↓</span>
         </a>
       </section>
 
@@ -73,6 +74,9 @@ export function Result({ diagnosis }: Props) {
             );
           })}
         </ul>
+        <p className="note">
+          Estes indicadores representam as respostas do quiz, e não uma avaliação técnica completa do escritório.
+        </p>
       </section>
 
       <Offer />

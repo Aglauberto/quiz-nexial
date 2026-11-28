@@ -10,7 +10,7 @@ const DEFAULT_CHECKOUT_URL = 'https://plataforma-de-eventos-bb34d.goskip.app/eve
 /** Configuração com valores oficiais do evento, sobrescrevíveis via variáveis VITE_*. */
 export const config = {
   checkoutUrl: validateCheckoutUrl(clean(env.VITE_CHECKOUT_URL) || DEFAULT_CHECKOUT_URL, env.DEV),
-  eventDate: clean(env.VITE_EVENT_DATE) || '09 de dezembro de 2026',
+  eventDate: clean(env.VITE_EVENT_DATE) || '9 de dezembro de 2026',
   eventTime: clean(env.VITE_EVENT_TIME) || 'A partir das 13h',
   eventVenue: clean(env.VITE_EVENT_VENUE) || 'Edifício Giovanni Gronchi Offices Center',
   eventAddress: clean(env.VITE_EVENT_ADDRESS) || 'Av. Giovanni Gronchi, 6195',

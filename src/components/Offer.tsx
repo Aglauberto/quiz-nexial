@@ -11,7 +11,8 @@ function Pending({ children = 'A confirmar' }: { children?: string }) {
 
 export function Offer() {
   const checkoutHref = config.checkoutUrl ? buildCheckoutUrl(config.checkoutUrl, getUtms()) : null;
-  const place = [config.eventVenue, config.eventAddress].filter(Boolean).join(' · ');
+  const timeAndDuration = [config.eventTime, '4 horas presenciais'].filter(Boolean).join(' · ');
+  const streetAndCity = [config.eventAddress, OFFER.city].filter(Boolean).join(' · ');
 
   return (
     <section id="imersao" className="offer" aria-labelledby="offer-title">
@@ -24,6 +25,50 @@ export function Offer() {
         <h3 className="offer-name">{OFFER.name}</h3>
         <p className="offer-desc">{OFFER.description}</p>
       </div>
+
+      <dl className="event-highlights" aria-label="Informações do evento">
+        <div className="event-item">
+          <dt>Data e horário</dt>
+          <dd>
+            {config.eventDate ? (
+              <>
+                <span className="event-main">{config.eventDate}</span>
+                <span className="detail-sub">{timeAndDuration}</span>
+              </>
+            ) : (
+              <Pending />
+            )}
+          </dd>
+        </div>
+
+        <div className="event-item">
+          <dt>Local em São Paulo</dt>
+          <dd>
+            <span className="event-main">{config.eventVenue || OFFER.city}</span>
+            {config.eventVenue && <span className="detail-sub">{streetAndCity}</span>}
+          </dd>
+        </div>
+
+        <div className="event-item">
+          <dt>Condução presencial</dt>
+          <dd>
+            <span className="event-main">Ari Rangel e Rodrigo Caparica</span>
+            <span className="detail-sub">4 horas práticas com exercícios e networking</span>
+          </dd>
+        </div>
+
+        <div className="event-item event-item-price">
+          <dt>Ingresso</dt>
+          <dd>
+            <span className="event-price">{OFFER.price}</span>
+            {OFFER.originalPrice && (
+              <span className="detail-sub">
+                De <s>{OFFER.originalPrice}</s> por {OFFER.price}
+              </span>
+            )}
+          </dd>
+        </div>
+      </dl>
 
       <h4 className="block-title">O que você vai encontrar</h4>
       <ol className="pillars">
@@ -39,53 +84,6 @@ export function Offer() {
           <Rich text={OFFER.deliverable} />
         </p>
       </div>
-
-      <dl className="details">
-        <div>
-          <dt>Local</dt>
-          <dd>
-            {OFFER.city}
-            {place && (
-              <>
-                <br />
-                <span className="detail-sub">{place}</span>
-              </>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>Data e horário</dt>
-          <dd>
-            {config.eventDate ? (
-              <>
-                {config.eventDate}
-                {config.eventTime && (
-                  <>
-                    <br />
-                    <span className="detail-sub">{config.eventTime}</span>
-                  </>
-                )}
-              </>
-            ) : (
-              <Pending />
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>Ingresso</dt>
-          <dd>
-            {OFFER.price}
-            {OFFER.originalPrice && (
-              <>
-                <br />
-                <span className="detail-sub">
-                  De <s>{OFFER.originalPrice}</s>
-                </span>
-              </>
-            )}
-          </dd>
-        </div>
-      </dl>
 
       {OFFER.speakers.length > 0 && (
         <div className="speakers">
