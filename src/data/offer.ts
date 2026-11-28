@@ -1,5 +1,4 @@
-// Conteúdo da oferta. Dados de data, horário, endereço e checkout vêm das variáveis de ambiente
-// (ver src/lib/config.ts). NÃO inventar palestrantes, depoimentos, números ou escassez.
+// Conteúdo oficial da oferta e palestrantes (extraído da página oficial do evento).
 
 export interface Speaker {
   name: string;
@@ -36,14 +35,26 @@ export const OFFER = {
   deliverable:
     'Um **Plano Inicial de Transformação Nexial**, reunindo prioridades para competir, operar e crescer melhor.',
   city: 'São Paulo, SP',
-  /** Informado pelo solicitante; sujeito à confirmação na página de checkout. */
+  originalPrice: 'R$ 497',
   price: 'R$ 97',
   ctaLabel: 'Garantir meu ingresso por R$ 97',
   ctaPendingLabel: 'Checkout a configurar',
-  ctaNote: 'Você será direcionado à página de pagamento. Valor sujeito à confirmação no checkout.',
+  ctaNote: 'Você será direcionado à página oficial do evento para concluir sua inscrição.',
 
-  /** Área opcional: preencher somente com informações reais e autorizadas. */
-  speakers: [] as Speaker[],
-  /** Área opcional: preencher somente com depoimentos reais e autorizados. */
+  speakers: [
+    {
+      name: 'Ari Rangel da Silva Junior',
+      role: 'CEO Instituto Nexial',
+      bio: 'Analista de sistemas, administrador e empresário, com mais de 35 anos de experiência em liderança executiva, conselhos diretivos e transformação organizacional. Atua como conselheiro consultivo, advisor e mentor de empresários e executivos.',
+      photoUrl: '/speakers/ari-rangel.jpg',
+    },
+    {
+      name: 'Rodrigo Caparica',
+      role: 'Gestão Empresarial',
+      bio: 'Especialista em gestão empresarial, liderança e comportamento humano, com 20 anos de experiência em gestão de operações, processos e equipes, com foco em eficiência operacional, desempenho empresarial e resultados sustentáveis.',
+      photoUrl: '/speakers/rodrigo-caparica.jpg',
+    },
+  ] as Speaker[],
+
   testimonials: [] as Testimonial[],
 };

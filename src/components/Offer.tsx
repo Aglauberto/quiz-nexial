@@ -6,18 +6,12 @@ import { getUtms } from '../lib/utm';
 import { Rich } from './Rich';
 
 function Pending({ children = 'A confirmar' }: { children?: string }) {
-  return (
-    <span className="pending">
-      {children}
-      {config.isDev && <span className="dev-flag">pendente</span>}
-    </span>
-  );
+  return <span className="pending">{children}</span>;
 }
 
 export function Offer() {
   const checkoutHref = config.checkoutUrl ? buildCheckoutUrl(config.checkoutUrl, getUtms()) : null;
-  const dateTime = [config.eventDate, config.eventTime].filter(Boolean).join(' · ');
-  const place = [config.eventVenue, config.eventAddress].filter(Boolean).join(', ');
+  const place = [config.eventVenue, config.eventAddress].filter(Boolean).join(' · ');
 
   return (
     <section id="imersao" className="offer" aria-labelledby="offer-title">
@@ -61,24 +55,48 @@ export function Offer() {
         </div>
         <div>
           <dt>Data e horário</dt>
-          <dd>{dateTime || <Pending />}</dd>
+          <dd>
+            {config.eventDate ? (
+              <>
+                {config.eventDate}
+                {config.eventTime && (
+                  <>
+                    <br />
+                    <span className="detail-sub">{config.eventTime}</span>
+                  </>
+                )}
+              </>
+            ) : (
+              <Pending />
+            )}
+          </dd>
         </div>
         <div>
           <dt>Ingresso</dt>
-          <dd>{OFFER.price}</dd>
+          <dd>
+            {OFFER.price}
+            {OFFER.originalPrice && (
+              <>
+                <br />
+                <span className="detail-sub">
+                  De <s>{OFFER.originalPrice}</s>
+                </span>
+              </>
+            )}
+          </dd>
         </div>
       </dl>
 
       {OFFER.speakers.length > 0 && (
         <div className="speakers">
-          <h4 className="block-title">Quem conduz</h4>
+          <h4 className="block-title">Palestrantes</h4>
           <ul>
             {OFFER.speakers.map((s) => (
               <li key={s.name}>
-                {s.photoUrl && <img src={s.photoUrl} alt="" loading="lazy" />}
+                {s.photoUrl && <img src={s.photoUrl} alt={s.name} loading="lazy" />}
                 <div>
                   <strong>{s.name}</strong>
-                  <span>{s.role}</span>
+                  <span className="speaker-role">{s.role}</span>
                   {s.bio && <p>{s.bio}</p>}
                 </div>
               </li>
